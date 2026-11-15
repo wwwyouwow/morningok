@@ -1,4 +1,248 @@
-vless://27895895-6583-451d-9d6f-0ecedc276907@de.dnsok.cc.cd:443/?type=ws&encryption=none&flow=&host=www.usok.ad.sd&security=tls&sni=www.usok.ad.sd&alpn=http%2F1.1#%F0%9F%87%A9%F0%9F%87%AA%E2%9A%A1%D8%A2%D8%A8%D8%A7%D8%AF%20%D9%82%D9%84%D8%B9%D9%87%20%D8%A8%DB%8C%D8%AF
-vless://b0f2c7a8-4d37-43d3-b953-a62ef8126990@de.dnsok.cc.cd:443/?type=ws&encryption=none&flow=&host=www.sssh.ee.cd&path=%2F&security=tls&sni=www.sssh.ee.cd&alpn=http%2F1.1&fp=chrome#%F0%9F%87%A8%F0%9F%87%B5%F0%9F%87%A9%F0%9F%87%AA%E2%9A%A1%D8%A2%D8%A8%D8%A7%D8%AF%20%D9%82%D9%84%D8%B9%D9%87%20%D8%A8%DB%8C%D8%AF
-vless://ce9365fe-ab42-4a9e-a4f7-a2fbbb0f955d@de.dnsok.cc.cd:443/?type=ws&encryption=none&flow=&host=www.good.ad.sd&path=%2F&security=tls&sni=www.good.ad.sd&alpn=http%2F1.1&fp=chrome#%F0%9F%87%AC%F0%9F%87%A7%F0%9F%87%A9%F0%9F%87%AA%E2%9A%A1%D8%A2%D8%A8%D8%A7%D8%AF%20%D9%82%D9%84%D8%B9%D9%87%20%D8%A8%DB%8C%D8%AF
-vless://a587d56c-68cf-497e-90e7-eac28fb95889@de.dnsok.cc.cd:443/?type=ws&encryption=none&flow=&host=www.mci.ee.cd&path=%2F&security=tls&sni=www.mci.ee.cd&alpn=http%2F1.1&fp=chrome#%F0%9F%87%AE%F0%9F%87%B7%F0%9F%87%A9%F0%9F%87%AA%E2%9A%A1%D8%A2%D8%A8%D8%A7%D8%AF%20%D9%82%D9%84%D8%B9%D9%87%20%D8%A8%DB%8C%D8%AF
+{
+  "dns": {
+    "hosts": {},
+    "servers": [
+      "1.1.1.1"
+    ],
+    "tag": "dns-module"
+  },
+  "inbounds": [
+    {
+      "listen": "127.0.0.1",
+      "port": 10808,
+      "protocol": "socks",
+      "settings": {
+        "auth": "noauth",
+        "udp": true,
+        "userLevel": 8
+      },
+      "sniffing": {
+        "destOverride": [
+          "http",
+          "tls",
+          "quic"
+        ],
+        "enabled": true,
+        "routeOnly": false
+      },
+      "tag": "socks"
+    },
+    {
+      "listen": "127.0.0.1",
+      "port": 10809,
+      "protocol": "http",
+      "settings": {},
+      "tag": "http"
+    }
+  ],
+  "log": {
+    "loglevel": "warning"
+  },
+  "observatory": {
+    "enableConcurrency": true,
+    "probeInterval": "3m",
+    "probeUrl": "https://www.google.com/generate_204",
+    "subjectSelector": [
+      "proxy-proxy-"
+    ]
+  },
+  "outbounds": [
+    {
+      "tag": "proxy-proxy-1",
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "de.dnsok.cc.cd",
+            "port": 443,
+            "users": [
+              {
+                "id": "27895895-6583-451d-9d6f-0ecedc276907",
+                "encryption": "none"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "serverName": "www.usok.ad.sd",
+          "alpn": [
+            "http/1.1"
+          ]
+        },
+        "wsSettings": {
+          "headers": {
+            "Host": "www.usok.ad.sd"
+          }
+        }
+      }
+    },
+    {
+      "tag": "proxy-proxy-2",
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "de.dnsok.cc.cd",
+            "port": 443,
+            "users": [
+              {
+                "id": "b0f2c7a8-4d37-43d3-b953-a62ef8126990",
+                "encryption": "none"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "serverName": "www.sssh.ee.cd",
+          "alpn": [
+            "http/1.1"
+          ],
+          "fingerprint": "chrome"
+        },
+        "wsSettings": {
+          "path": "/",
+          "headers": {
+            "Host": "www.sssh.ee.cd"
+          }
+        }
+      }
+    },
+    {
+      "tag": "proxy-proxy-3",
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "de.dnsok.cc.cd",
+            "port": 443,
+            "users": [
+              {
+                "id": "ce9365fe-ab42-4a9e-a4f7-a2fbbb0f955d",
+                "encryption": "none"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "serverName": "www.good.ad.sd",
+          "alpn": [
+            "http/1.1"
+          ],
+          "fingerprint": "chrome"
+        },
+        "wsSettings": {
+          "path": "/",
+          "headers": {
+            "Host": "www.good.ad.sd"
+          }
+        }
+      }
+    },
+    {
+      "tag": "proxy-proxy-4",
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "de.dnsok.cc.cd",
+            "port": 443,
+            "users": [
+              {
+                "id": "a587d56c-68cf-497e-90e7-eac28fb95889",
+                "encryption": "none"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "serverName": "www.mci.ee.cd",
+          "alpn": [
+            "http/1.1"
+          ],
+          "fingerprint": "chrome"
+        },
+        "wsSettings": {
+          "path": "/",
+          "headers": {
+            "Host": "www.mci.ee.cd"
+          }
+        }
+      }
+    },
+    {
+      "protocol": "freedom",
+      "streamSettings": {
+        "network": "tcp",
+        "sockopt": {
+          "domainStrategy": "UseIP"
+        }
+      },
+      "tag": "direct"
+    },
+    {
+      "protocol": "blackhole",
+      "settings": {},
+      "tag": "block"
+    }
+  ],
+  "policy": {
+    "levels": {
+      "8": {
+        "connIdle": 300,
+        "downlinkOnly": 1,
+        "handshake": 4,
+        "uplinkOnly": 1
+      }
+    },
+    "system": {
+      "statsOutboundUplink": true,
+      "statsOutboundDownlink": true
+    }
+  },
+  "remarks": "🇩🇪⚡آباد قلعه بید",
+  "routing": {
+    "balancers": [
+      {
+        "selector": [
+          "proxy-proxy-"
+        ],
+        "strategy": {
+          "type": "leastPing"
+        },
+        "tag": "balancer-main"
+      }
+    ],
+    "domainStrategy": "AsIs",
+    "rules": [
+      {
+        "balancerTag": "balancer-main",
+        "inboundTag": [
+          "dns-module"
+        ],
+        "type": "field"
+      },
+      {
+        "balancerTag": "balancer-main",
+        "network": "tcp,udp",
+        "type": "field"
+      }
+    ]
+  },
+  "stats": {}
+}
