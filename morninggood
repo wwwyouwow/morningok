@@ -40,7 +40,7 @@
   },
   "observatory": {
     "enableConcurrency": true,
-    "probeInterval": "3m",
+    "probeInterval": "1m",
     "probeUrl": "https://www.google.com/generate_204",
     "subjectSelector": [
       "proxy-proxy-"
@@ -49,39 +49,6 @@
   "outbounds": [
     {
       "tag": "proxy-proxy-1",
-      "protocol": "vless",
-      "settings": {
-        "vnext": [
-          {
-            "address": "de.dnsok.cc.cd",
-            "port": 443,
-            "users": [
-              {
-                "id": "27895895-6583-451d-9d6f-0ecedc276907",
-                "encryption": "none"
-              }
-            ]
-          }
-        ]
-      },
-      "streamSettings": {
-        "network": "ws",
-        "security": "tls",
-        "tlsSettings": {
-          "serverName": "www.usok.ad.sd",
-          "alpn": [
-            "http/1.1"
-          ]
-        },
-        "wsSettings": {
-          "headers": {
-            "Host": "www.usok.ad.sd"
-          }
-        }
-      }
-    },
-    {
-      "tag": "proxy-proxy-2",
       "protocol": "vless",
       "settings": {
         "vnext": [
@@ -116,42 +83,7 @@
       }
     },
     {
-      "tag": "proxy-proxy-3",
-      "protocol": "vless",
-      "settings": {
-        "vnext": [
-          {
-            "address": "de.dnsok.cc.cd",
-            "port": 443,
-            "users": [
-              {
-                "id": "ce9365fe-ab42-4a9e-a4f7-a2fbbb0f955d",
-                "encryption": "none"
-              }
-            ]
-          }
-        ]
-      },
-      "streamSettings": {
-        "network": "ws",
-        "security": "tls",
-        "tlsSettings": {
-          "serverName": "www.good.ad.sd",
-          "alpn": [
-            "http/1.1"
-          ],
-          "fingerprint": "chrome"
-        },
-        "wsSettings": {
-          "path": "/",
-          "headers": {
-            "Host": "www.good.ad.sd"
-          }
-        }
-      }
-    },
-    {
-      "tag": "proxy-proxy-4",
+      "tag": "proxy-proxy-2",
       "protocol": "vless",
       "settings": {
         "vnext": [
@@ -186,6 +118,74 @@
       }
     },
     {
+      "tag": "proxy-proxy-3",
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "de.dnsok.cc.cd",
+            "port": 443,
+            "users": [
+              {
+                "id": "27895895-6583-451d-9d6f-0ecedc276907",
+                "encryption": "none"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "serverName": "www.usok.ad.sd",
+          "alpn": [
+            "http/1.1"
+          ]
+        },
+        "wsSettings": {
+          "headers": {
+            "Host": "www.usok.ad.sd"
+          }
+        }
+      }
+    },
+    {
+      "tag": "proxy-proxy-4",
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "de.dnsok.cc.cd",
+            "port": 443,
+            "users": [
+              {
+                "id": "ce9365fe-ab42-4a9e-a4f7-a2fbbb0f955d",
+                "encryption": "none"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "serverName": "www.good.ad.sd",
+          "alpn": [
+            "http/1.1"
+          ],
+          "fingerprint": "chrome"
+        },
+        "wsSettings": {
+          "path": "/",
+          "headers": {
+            "Host": "www.good.ad.sd"
+          }
+        }
+      }
+    },
+    {
       "protocol": "freedom",
       "streamSettings": {
         "network": "tcp",
@@ -215,7 +215,7 @@
       "statsOutboundDownlink": true
     }
   },
-  "remarks": "🇩🇪⚡آباد قلعه بید",
+  "remarks": "leastping",
   "routing": {
     "balancers": [
       {
